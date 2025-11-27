@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cargar Equipos desde Excel</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* === Fondo homogéneo estilo INDEX === */
+    body {
+      background: linear-gradient(135deg, #1e3a8a, #6d28d9, #10b981);
+      background-size: 300% 300%;
+      animation: gradient 12s ease infinite;
+      min-height: 100vh;
+      padding-top: 90px;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* === NAVBAR estilo index.html === */
+    .navbar {
+      backdrop-filter: blur(12px);
+      background: rgba(30, 41, 59, 0.55) !important;
+    }
+    .navbar-brand, .nav-link, .nav-link i {
+      color: #ffffff !important;
+    }
+    .nav-link.active {
+      font-weight: bold;
+      color: #a5f3fc !important;
+    }
+
+    /* === Card estilo uniforme === */
+    .upload-card {
+      max-width: 650px;
+      margin: auto;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* === Textos dentro del card === */
+    h2, label, .form-label {
+      color: #ffffff !important;
+    }
+
+    /* === Input con texto blanco (incluye placeholder) === */
+    .form-control {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff !important;
+    }
+    .form-control::placeholder {
+      color: #d6eaf8 !important;
+      opacity: 1;
+    }
+
+    /* === Input-group iconos blancos === */
+    .input-group-text {
+      background: #1e3a8a;
+      color: #ffffff !important;
+      border: none;
+    }
+
+    /* === Botones principales con esquema de colores consistente === */
+    .btn-success {
+      background-color: #10b981 !important;
+      border: none;
+    }
+    .btn-success:hover {
+      background-color: #0d9669 !important;
+    }
+
+    .btn-primary {
+      background-color: #1e3a8a !important;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #162f75 !important;
+    }
+
+    .btn-outline-secondary {
+      border-color: #d1d5db !important;
+      color: #ffffff !important;
+    }
+    .btn-outline-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.15) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">
+        <i class="bi bi-hospital"></i> Caseta de Material
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item">
+            <a class="nav-link" href="/busqueda.html">
+              <i class="bi bi-search"></i> Buscar
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link active" href="/instrumentos.html">
+              <i class="bi bi-file-earmark-spreadsheet"></i> Excel
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-warning fw-bold" href="/logout">
+              <i class="bi bi-box-arrow-right"></i> Salir
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CARD PRINCIPAL -->
+  <div class="card shadow-lg p-4 upload-card">
+    <h2 class="text-center mb-4">
+      <i class="bi bi-file-earmark-arrow-up-fill"></i> Cargar Equipos desde Excel
+    </h2>
+
+    <form action="/upload-instrumentos" method="POST" enctype="multipart/form-data">
+
+      <label class="form-label fw-bold">Selecciona archivo Excel (.xlsx)</label>
+
+      <div class="input-group mb-3">
+        <span class="input-group-text">
+          <i class="bi bi-upload"></i>
+        </span>
+
+        <input
+          id="excelFile"
+          type="file"
+          name="excelFile"
+          accept=".xlsx, .xls"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <!-- Botones -->
+      <div class="d-grid gap-3 mt-4">
+
+        <button type="submit" class="btn btn-success btn-lg">
+          <i class="bi bi-cloud-arrow-up"></i> Subir Archivo
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary btn-lg"
+          onclick="window.location.href='/download-instrumentos'"
+        >
+          <i class="bi bi-download"></i> Descargar Instrumentos
+        </button>
+
+        <a href="/" class="btn btn-outline-secondary btn-lg">
+          <i class="bi bi-arrow-left-circle"></i> Volver
+        </a>
+
+      </div>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

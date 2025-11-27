@@ -1,0 +1,153 @@
+/* --- Ajustes globales --- */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  margin: 0;
+}
+
+/* Títulos */
+h1, h2, h3 {
+  color: #333;
+  text-align: center;
+  padding: 20px;
+}
+
+/* --- Formularios personalizados (pero compatibles con Bootstrap) --- */
+form.custom-form {
+  width: 360px;
+  margin: 40px auto;
+  padding: 25px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Enlace tipo botón */
+.btn-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  background: #f2f2f2;
+  color: #333;
+  font-weight: 600;
+  transition: 0.25s;
+  border: 1px solid #ccc;
+}
+
+.btn-link:hover {
+  background: #333;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* --- Tablas (Bootstrap + mejoras) --- */
+table {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #316ff6;
+  color: white;
+}
+
+tr:hover {
+  background-color: #eef3ff;
+}
+
+/* --- Barra de navegación --- */
+nav {
+  background-color: #007bff;
+  color: white;
+  padding: 10px;
+}
+
+nav ul {
+  list-style-type: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin-right: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+nav ul li a:hover {
+  background-color: #0056b3;
+  border-radius: 4px;
+  padding: 5px 10px;
+}
+
+/* --- Botones personalizados (si necesitas extras además de Bootstrap) --- */
+.button2, button3 {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.button2:hover, button3:hover {
+  background-color: #0056b3;
+}
+
+/* Etiquetas del formulario dentro de card-body oscuro */
+.card-body .form-label,
+.card-body .form-check-label {
+  color: #ffffff !important;
+}
+
+/* Forzar texto blanco en etiquetas dentro de tarjetas */
+.card .card-body label,
+.card .card-body .form-check-label {
+  color: #fff !important;
+}
+
+.card .card-body {
+  color: #fff !important;
+}
+
+/* Texto blanco dentro del input */
+#busqueda {
+  color: #ffffff !important;
+}
+
+/* Color del placeholder en blanco suave */
+#busqueda::placeholder {
+  color: #cfd9e0 !important;
+  opacity: 1;
+}
+
+/* Ícono dentro del input-group */
+.input-group-text i {
+  color: #ffffff !important;
+}
+
+/* === FIX: Texto blanco en input de búsqueda === */
+#busqueda {
+  color: #ffffff !important;
+}
+
+#busqueda::placeholder {
+  color: #cfd9e0 !important;
+  opacity: 1;
+}
+
+.input-group-text i {
+  color: #ffffff !important;
+}

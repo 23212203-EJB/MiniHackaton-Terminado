@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Préstamo de Material</title>
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- ESTILOS PERSONALIZADOS -->
+  <style>
+    body {
+      background: #0A0A0F;
+      color: #E5E5E5;
+    }
+
+    /* NAVBAR */
+    .navbar-custom {
+      background: linear-gradient(90deg, #4C2FFF, #00C8FF, #B000F9);
+      box-shadow: 0 0 15px rgba(0, 200, 255, 0.4);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      color: white !important;
+      text-shadow: 0 0 8px #00C8FF;
+    }
+
+    /* BOTÓN CERRAR SESIÓN */
+    .btn-logout {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: none;
+      backdrop-filter: blur(3px);
+    }
+    .btn-logout:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* TARJETAS */
+    .card {
+      background: #14141F;
+      border: 1px solid #2A2A38;
+      border-radius: 12px;
+    }
+
+    .card-header {
+      background: linear-gradient(90deg, #4C2FFF, #00C8FF);
+      border-bottom: none;
+      color: white !important;
+      text-shadow: 0 0 5px #00C8FF;
+    }
+
+    /* INPUTS */
+    .form-control, .form-select {
+      background: #1B1B28;
+      border: 1px solid #333346;
+      color: #E5E5E5;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #00C8FF;
+      box-shadow: 0 0 8px #00C8FF;
+    }
+
+    /* BOTONES PRINCIPALES */
+    .btn-primary {
+      background: #4C2FFF;
+      border: none;
+      box-shadow: 0 0 8px #4C2FFF;
+    }
+    .btn-primary:hover {
+      background: #3B22CC;
+      box-shadow: 0 0 15px #4C2FFF;
+    }
+
+    .btn-secondary {
+      background: #00C8FF;
+      border: none;
+      box-shadow: 0 0 8px #00C8FF;
+    }
+    .btn-secondary:hover {
+      background: #009AC7;
+      box-shadow: 0 0 15px #00C8FF;
+    }
+
+    .btn-warning {
+      background: #B000F9;
+      border: none;
+      box-shadow: 0 0 8px #B000F9;
+      color: white;
+    }
+    .btn-warning:hover {
+      background: #8C00C9;
+      box-shadow: 0 0 15px #B000F9;
+      color: white;
+    }
+
+    .btn-success {
+      background: #00FF9D;
+      border: none;
+      box-shadow: 0 0 10px #00FF9D;
+      color: #000;
+    }
+    .btn-success:hover {
+      background: #00CC7D;
+    }
+
+    .btn-danger {
+      background: #FF2255;
+      border: none;
+      box-shadow: 0 0 8px #FF2255;
+    }
+    .btn-danger:hover {
+      background: #CC1B44;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+      <a class="navbar-brand" href="#">Caseta Hospitalaria</a>
+
+      <div>
+        <a href="/logout" class="btn btn-logout btn-sm">Cerrar Sesión</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+
+    <!-- TITULO -->
+    <div class="text-center mb-4">
+      <h2 class="fw-bold" style="color:#00C8FF; text-shadow:0 0 12px #00C8FF;">
+        Bienvenido a la Caseta de Préstamo de Material
+      </h2>
+    </div>
+
+    <!-- CARD REGISTRAR -->
+    <div class="card shadow mb-4 bg-dark text-white">
+      <div class="card-header">
+        <h4 class="mb-0">Registrar nuevo instrumento</h4>
+      </div>
+
+      <div class="card-body bg-dark text-white">
+        <form id="formRegistrar" action="/agregar-instrumento" method="POST">
+
+          <div class="mb-3">
+            <label class="form-label">Nombre:</label>
+            <input type="text" name="nombre" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Categoría:</label>
+            <input type="text" name="categoria" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Estado:</label>
+            <select name="estado" class="form-select">
+              <option value="DISPONIBLE">Disponible</option>
+              <option value="PRESTADO">Prestado</option>
+              <option value="MANTENIMIENTO">Mantenimiento</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Ubicación:</label>
+            <input type="text" name="ubicacion" class="form-control">
+          </div>
+
+          <div class="form-check mb-3">
+            <input type="checkbox" id="confirmRegistrar" class="form-check-input">
+            <label class="form-check-label" for="confirmRegistrar">
+              Confirmo que los datos son correctos
+            </label>
+          </div>
+
+          <button type="submit" id="btnRegistrar" class="btn btn-success" disabled>
+            Guardar instrumento
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="d-flex gap-2 mb-4">
+      <button onclick="window.location.href='/instrumentos'" class="btn btn-primary">Ver instrumentos</button>
+      <button onclick="window.location.href='/busqueda.html'" class="btn btn-secondary">Buscar instrumentos</button>
+      <button onclick="window.location.href='/instrumentos.html'" class="btn btn-warning">Cargar/Descargar Excel</button>
+    </div>
+
+    <!-- CARD ACTUALIZAR -->
+<div class="card shadow mb-4 bg-dark text-white">
+  <div class="card-header bg-secondary text-white">
+    <h4 class="mb-0">Actualizar instrumento</h4>
+  </div>
+
+  <div class="card-body">
+
+    <form id="formActualizar">
+
+      <div class="mb-3">
+        <label class="form-label">ID del instrumento:</label>
+        <input type="number" id="id" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nombre:</label>
+        <input type="text" id="nombre" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Categoría:</label>
+        <input type="text" id="categoria" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Estado:</label>
+        <select id="estado" class="form-select" required>
+          <option value="DISPONIBLE">Disponible</option>
+          <option value="PRESTADO">Prestado</option>
+          <option value="MANTENIMIENTO">Mantenimiento</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Ubicación:</label>
+        <input type="text" id="ubicacion" class="form-control">
+      </div>
+
+      <div class="form-check mb-3">
+        <input type="checkbox" id="confirmActualizar" class="form-check-input">
+        <label for="confirmActualizar" class="form-check-label">
+          Confirmo que los datos son correctos
+        </label>
+      </div>
+
+      <button type="submit" id="btnActualizar" class="btn btn-warning" disabled>
+        Actualizar instrumento
+      </button>
+    </form>
+
+    <p id="respuesta" class="fw-bold mt-3"></p>
+
+  </div>
+</div>
+
+    <!-- CARD ELIMINAR -->
+    <div class="card shadow mb-5">
+      <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">Eliminar instrumento</h4>
+      </div>
+
+      <div class="card-body bg-dark text-white">
+        <form id="formEliminar">
+
+          <div class="mb-3">
+            <label class="form-label">ID a eliminar:</label>
+            <input type="number" id="idEliminar" class="form-control" required>
+          </div>
+
+          <div class="form-check mb-3">
+            <input type="checkbox" id="confirmEliminar" class="form-check-input">
+            <label class="form-check-label" for="confirmEliminar">
+              Confirmo que deseo eliminar este instrumento
+            </label>
+          </div>
+
+          <button type="submit" id="btnEliminar" class="btn btn-danger" disabled>
+            Eliminar instrumento
+          </button>
+        </form>
+
+        <p id="respuestaEliminar" class="fw-bold mt-3"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCRIPTS ORIGINALES -->
+  <script>
+    // Registrar
+    const checkRegistrar = document.getElementById('confirmRegistrar');
+    const btnRegistrar = document.getElementById('btnRegistrar');
+    checkRegistrar.addEventListener('change', () => {
+      btnRegistrar.disabled = !checkRegistrar.checked;
+    });
+
+    // Actualizar
+    const checkActualizar = document.getElementById('confirmActualizar');
+    const btnActualizar = document.getElementById('btnActualizar');
+    checkActualizar.addEventListener('change', () => {
+      btnActualizar.disabled = !checkActualizar.checked;
+    });
+
+    const formActualizar = document.getElementById('formActualizar');
+    const respuesta = document.getElementById('respuesta');
+
+    formActualizar.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!checkActualizar.checked) {
+        respuesta.textContent = 'Debes confirmar antes de actualizar';
+        return;
+      }
+
+      const id = document.getElementById('id').value;
+      const nombre = document.getElementById('nombre').value;
+      const categoria = document.getElementById('categoria').value;
+      const estado = document.getElementById('estado').value;
+      const ubicacion = document.getElementById('ubicacion').value;
+
+      try {
+        const res = await fetch(`/api/instrumentos/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, categoria, estado, ubicacion })
+        });
+
+        const text = await res.text();
+        respuesta.textContent = text;
+
+      } catch (error) {
+        respuesta.textContent = 'Error al conectar con el servidor';
+      }
+    });
+
+    // Eliminar
+    const checkEliminar = document.getElementById('confirmEliminar');
+    const btnEliminar = document.getElementById('btnEliminar');
+    const formEliminar = document.getElementById('formEliminar');
+    const respuestaEliminar = document.getElementById('respuestaEliminar');
+
+    checkEliminar.addEventListener('change', () => {
+      btnEliminar.disabled = !checkEliminar.checked;
+    });
+
+    formEliminar.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!checkEliminar.checked) {
+        respuestaEliminar.textContent = 'Debes confirmar para eliminar';
+        return;
+      }
+
+      const id = document.getElementById('idEliminar').value;
+
+      try {
+        const res = await fetch(`/api/instrumentos/${id}`, {
+          method: 'DELETE'
+        });
+
+        const text = await res.text();
+        respuestaEliminar.textContent = text;
+
+      } catch (error) {
+        respuestaEliminar.textContent = 'Error al conectar con el servidor';
+      }
+    });
+  </script>
+
+  <!-- BOOTSTRAP JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

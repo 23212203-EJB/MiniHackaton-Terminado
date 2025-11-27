@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión</title>
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Íconos Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* === Fondo degradado ANIMADO === */
+    body {
+      background: linear-gradient(135deg, #1e3a8a, #6d28d9, #10b981);
+      background-size: 300% 300%;
+      animation: gradient 12s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* === Tarjeta moderna semitransparente === */
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 2rem;
+    }
+
+    h2, label, .form-label {
+      color: #ffffff !important;
+    }
+
+    /* === Input transparente con texto blanco === */
+    .form-control {
+      background: rgba(255, 255, 255, 0.15) !important;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff !important;
+    }
+    .form-control::placeholder {
+      color: #d6eaf8 !important;
+    }
+
+    /* === Iconos con fondo azul claro === */
+.input-group-text {
+  background: #38bdf8 !important;  /* azul claro */
+  color: white !important;
+  border: none;
+  }
+  
+.input-group-text:hover {
+  background: #0ea5e9 !important; /* azul un poco más fuerte */
+}
+
+    /* === Botón principal === */
+    .btn-primary {
+      background-color: #4f46e5 !important;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #4338ca !important;
+    }
+
+    /* === Enlace inferior === */
+    a {
+      color: #a5f3fc !important;
+    }
+    a:hover {
+      text-decoration: underline !important;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="card shadow-lg login-card">
+    <h2 class="text-center mb-4">
+      <i class="bi bi-person-circle"></i> Iniciar Sesión
+    </h2>
+
+    <form action="/login" method="POST">
+
+      <!-- Usuario -->
+      <div class="mb-3">
+        <label class="form-label">Nombre de Usuario</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-person"></i>
+          </span>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            class="form-control"
+            placeholder="Ingresa tu usuario"
+            required
+          >
+        </div>
+      </div>
+
+      <!-- Correo -->
+      <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-envelope-at"></i>
+          </span>
+          <input
+            type="email"
+            id="correo"
+            name="correo"
+            class="form-control"
+            placeholder="correo@ejemplo.com"
+            required
+          >
+        </div>
+      </div>
+
+      <!-- Contraseña -->
+      <div class="mb-4">
+        <label class="form-label">Contraseña</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-lock"></i>
+          </span>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="Ingresa tu contraseña"
+            required
+          >
+        </div>
+      </div>
+
+      <!-- Botón iniciar sesión -->
+      <button type="submit" class="btn btn-primary w-100 btn-lg">
+        <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+      </button>
+
+    </form>
+
+    <p class="text-center mt-3">
+      ¿No tienes cuenta?
+      <a href="/registrar.html" class="fw-bold">
+        Regístrate aquí
+      </a>
+    </p>
+
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
